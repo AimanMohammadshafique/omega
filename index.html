@@ -1,0 +1,70 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta name="theme-color" content="#070b13" />
+    <meta name="description" content="OMEGA BATTLE ROYALE — enter the frontier." />
+    <title>OMEGA BATTLE ROYALE</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@500;600;700;800;900&family=DM+Sans:wght@400;500;600;700&display=swap" rel="stylesheet" />
+    <link rel="stylesheet" href="/css/style.css" />
+    <link rel="stylesheet" href="/css/ui.css" />
+    <link rel="stylesheet" href="/css/hud.css" />
+  </head>
+  <body>
+    <div id="game-root">
+      <canvas id="game-canvas" aria-label="OMEGA 3D game view"></canvas>
+      <div class="scene-vignette"></div>
+
+      <header class="topbar">
+        <a class="brand" href="#home" aria-label="Omega home">
+          <span class="brand-mark">Ω</span>
+          <span class="brand-copy"><strong>OMEGA</strong><small>BATTLE ROYALE</small></span>
+        </a>
+        <div class="topbar-right">
+          <span class="build-label">PRE-ALPHA <i></i></span>
+          <span id="server-status" class="server-status"><i></i> LOCAL SESSION</span>
+        </div>
+      </header>
+
+      <main id="main-menu" class="menu-screen">
+        <div class="menu-copy">
+          <p class="eyebrow"><span></span> THE FRONTIER IS CALLING</p>
+          <h1>DROP INTO<br /><em>THE UNKNOWN.</em></h1>
+          <p class="hero-description">Explore a living frontier. Adapt to the changing zone. Make every decision count.</p>
+          <div class="menu-actions">
+            <button id="play-button" class="button button-primary"><span>ENTER THE FRONTIER</span><b>↗</b></button>
+            <button id="settings-button" class="button button-secondary">SETTINGS <span>⌘</span></button>
+          </div>
+          <div class="menu-footnote"><span class="pulse-dot"></span> ONLINE SYSTEMS INITIALIZING <span class="separator">/</span> BUILD 0.1.0</div>
+        </div>
+        <div class="menu-side-note"><span>01 / 04</span><div></div><span>EXPLORE · ADAPT · SURVIVE</span></div>
+      </main>
+
+      <section id="settings-panel" class="settings-panel hidden" aria-label="Settings" aria-hidden="true">
+        <div class="panel-head"><div><p class="eyebrow">CONFIGURATION</p><h2>SETTINGS</h2></div><button id="close-settings" class="icon-button" aria-label="Close settings">✕</button></div>
+        <label class="setting-row"><span><b>Graphics quality</b><small>Adjust render detail for your PC</small></span><select id="graphics-select"><option value="low">Low</option><option value="medium" selected>Medium</option><option value="high">High</option></select></label>
+        <label class="setting-row"><span><b>Render scale</b><small>Lower values can improve performance</small></span><input id="render-scale" type="range" min="0.55" max="1" step="0.05" value="0.85" /></label>
+        <label class="setting-row"><span><b>Ambient audio</b><small>Procedural wind ambience</small></span><input id="audio-toggle" type="checkbox" checked /></label>
+        <div class="settings-note">Changes apply immediately. Ultra-quality effects are not enabled in this prototype.</div>
+      </section>
+
+      <section id="game-hud" class="game-hud hidden" aria-label="Game HUD">
+        <div class="hud-top-left"><div class="hud-chip"><span class="chip-label">SECTOR</span><strong>FRONTIER-01</strong></div><div class="hud-chip"><span class="chip-label">ZONE</span><strong id="zone-timer">SAFE</strong></div></div>
+        <div class="hud-top-center"><span id="zone-message">EXPLORE THE FRONTIER</span></div>
+        <div class="hud-top-right"><div class="hud-chip"><span class="chip-label">FPS</span><strong id="fps-counter">—</strong></div><div class="hud-chip"><span class="chip-label">PLAYERS</span><strong id="player-count">1</strong></div></div>
+        <div class="hud-bottom-left"><div class="status-card"><div class="status-title"><span>VITALITY</span><b id="vitality-value">100</b></div><div class="status-track"><i id="vitality-bar"></i></div><div class="status-title second"><span>ENERGY</span><b>100</b></div><div class="status-track energy"><i></i></div></div><div class="control-hint"><kbd>W</kbd><kbd>A</kbd><kbd>S</kbd><kbd>D</kbd><span>MOVE</span><kbd>SHIFT</kbd><span>SPRINT</span></div></div>
+        <div class="hud-bottom-right"><div class="compass"><span>N</span><i></i><span>E</span><i></i><span>S</span><i></i><span>W</span></div><div class="hud-actions"><button id="camera-toggle" class="hud-button">CAMERA <b>C</b></button><button id="leave-button" class="hud-button">LEAVE <b>ESC</b></button></div></div>
+        <div class="crosshair" aria-hidden="true"><i></i><i></i></div>
+        <div id="minimap" class="minimap"><canvas id="minimap-canvas" width="180" height="180"></canvas><span class="minimap-label">FRONTIER SECTOR</span></div>
+        <div id="interaction-hint" class="interaction-hint hidden">CLICK TO CAPTURE MOUSE</div>
+      </section>
+
+      <div id="loading-screen" class="loading-screen"><div class="loading-mark">Ω</div><p>INITIALIZING FRONTIER</p><div class="loading-track"><i></i></div><small id="loading-status">PREPARING RENDERER</small></div>
+      <div id="toast" class="toast" role="status" aria-live="polite"></div>
+    </div>
+    <script type="module" src="/js/main.js"></script>
+  </body>
+</html>
